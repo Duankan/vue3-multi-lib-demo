@@ -1,0 +1,26 @@
+{
+  "name": "multi-lib-root",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build:ui": "cross-env TARGET=ui vite build && cross-env TARGET=ui node scripts/build-pkg.js",
+    "build:hooks": "cross-env TARGET=hooks vite build && cross-env TARGET=hooks node scripts/build-pkg.js",
+    "build:utils": "cross-env TARGET=utils vite build && cross-env TARGET=utils node scripts/build-pkg.js",
+    "build:all": "npm run build:ui && npm run build:hooks && npm run build:utils",
+    "pub:ui": "npm run build:ui && cd dist-ui && npm publish --access public",
+    "pub:hooks": "npm run build:hooks && cd dist-hooks && npm publish --access public",
+    "pub:utils": "npm run build:utils && cd dist-utils && npm publish --access public",
+    "pub:all": "npm run pub:ui && npm run pub:hooks && npm run pub:utils"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "cross-env": "^10.1.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vite-plugin-dts": "^3.0.0",
+    "vue": "^3.3.0"
+  }
+}
